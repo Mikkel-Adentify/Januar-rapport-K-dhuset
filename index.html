@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Ads Performance - Januar 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .kpi-card {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .kpi-card:hover {
+            filter: brightness(1.05);
+            transform: translateY(-2px);
+        }
+        /* Modal Animation */
+        #kpiModal {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header Sektion -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">Google Ads Performance</h1>
+                <p class="text-slate-500">Rapport for Januar 2026</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all font-medium">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                    Ny kampagne
+                </button>
+                <button class="p-2.5 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hoved KPI Grid (Med Modals) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 mb-10 rounded-xl overflow-hidden shadow-xl border border-white">
+            <!-- Klik -->
+            <div onclick="openModal('klik')" class="kpi-card bg-[#4285F4] p-8 text-white border-r border-blue-400/30">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-sm font-medium opacity-90 uppercase tracking-wider">Klik</span>
+                    <i data-lucide="info" class="w-4 h-4 opacity-70"></i>
+                </div>
+                <div class="text-5xl font-light">7,37 t</div>
+            </div>
+
+            <!-- Køb/salg -->
+            <div onclick="openModal('konverteringer')" class="kpi-card bg-[#DB4437] p-8 text-white border-r border-red-400/30">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-sm font-medium opacity-90 uppercase tracking-wider">Køb/salg</span>
+                    <i data-lucide="info" class="w-4 h-4 opacity-70"></i>
+                </div>
+                <div class="text-5xl font-light">50 t</div>
+            </div>
+
+            <!-- Pris / konv. -->
+            <div onclick="openModal('pris_konv')" class="kpi-card bg-[#F4B400] p-8 text-white border-r border-yellow-400/30">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-sm font-medium opacity-90 uppercase tracking-wider">Pris / konv.</span>
+                    <i data-lucide="info" class="w-4 h-4 opacity-70"></i>
+                </div>
+                <div class="text-5xl font-light">40,97 kr</div>
+            </div>
+
+            <!-- Pris -->
+            <div onclick="openModal('pris')" class="kpi-card bg-[#0F9D58] p-8 text-white">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-sm font-medium opacity-90 uppercase tracking-wider">Pris</span>
+                    <i data-lucide="info" class="w-4 h-4 opacity-70"></i>
+                </div>
+                <div class="text-5xl font-light">11,3 t kr</div>
+            </div>
+        </div>
+
+        <!-- Detaljeret Analyse -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="font-semibold text-slate-800">Klik over tid</h3>
+                    <div class="text-sm text-slate-500 font-medium">Januar 2026</div>
+                </div>
+                <div class="h-64 flex items-end justify-between gap-2 px-2">
+                    <div class="bg-blue-100 w-full rounded-t" style="height: 40%"></div>
+                    <div class="bg-blue-200 w-full rounded-t" style="height: 55%"></div>
+                    <div class="bg-blue-100 w-full rounded-t" style="height: 45%"></div>
+                    <div class="bg-blue-600 w-full rounded-t" style="height: 85%"></div>
+                    <div class="bg-blue-300 w-full rounded-t" style="height: 60%"></div>
+                    <div class="bg-blue-400 w-full rounded-t" style="height: 70%"></div>
+                    <div class="bg-blue-600 w-full rounded-t" style="height: 95%"></div>
+                    <div class="bg-blue-200 w-full rounded-t" style="height: 50%"></div>
+                    <div class="bg-blue-100 w-full rounded-t" style="height: 35%"></div>
+                    <div class="bg-blue-600 w-full rounded-t" style="height: 90%"></div>
+                </div>
+                <div class="flex justify-between mt-4 text-xs text-slate-400">
+                    <span>1. Jan</span>
+                    <span>10. Jan</span>
+                    <span>20. Jan</span>
+                    <span>31. Jan</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="font-semibold text-slate-800 mb-4">Månedens Status</h3>
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <p class="text-sm font-medium text-slate-800">Performance Niveau</p>
+                        <p class="text-xs text-slate-600 mt-1">Kampagnerne kører stabilt i forhold til de opstillede mål for januar.</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <p class="text-sm font-medium text-slate-800">Budget udnyttelse</p>
+                        <p class="text-xs text-slate-600 mt-1">Det allokerede budget følger den planlagte tidslinje for måneden.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kampagne Tabel -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100">
+                <h3 class="font-semibold text-slate-800">Top Kampagner</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                            <th class="px-6 py-4 font-semibold">Kampagne</th>
+                            <th class="px-6 py-4 font-semibold">Status</th>
+                            <th class="px-6 py-4 font-semibold text-right">Eksponeringer</th>
+                            <th class="px-6 py-4 font-semibold text-right">Klik</th>
+                            <th class="px-6 py-4 font-semibold text-right">Pris</th>
+                            <th class="px-6 py-4 font-semibold text-right">Konv.</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm text-slate-600">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-medium text-slate-800">Vinter Udsalg 2026</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Aktiv</span></td>
+                            <td class="px-6 py-4 text-right">145.200</td>
+                            <td class="px-6 py-4 text-right">4.120</td>
+                            <td class="px-6 py-4 text-right">5.200 kr</td>
+                            <td class="px-6 py-4 text-right">128</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-medium text-slate-800">Brand Awareness - Core</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Aktiv</span></td>
+                            <td class="px-6 py-4 text-right">89.400</td>
+                            <td class="px-6 py-4 text-right">1.250</td>
+                            <td class="px-6 py-4 text-right">3.100 kr</td>
+                            <td class="px-6 py-4 text-right">42</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Struktur -->
+    <div id="kpiModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+            <div id="modalHeader" class="p-6 text-white flex justify-between items-center">
+                <h3 id="modalTitle" class="text-xl font-bold uppercase tracking-wide">KPI Detaljer</h3>
+                <button onclick="closeModal()" class="hover:bg-white/20 p-1 rounded-lg transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <p id="modalDescription" class="text-slate-600 leading-relaxed mb-6">
+                    Beskrivelse kommer her...
+                </p>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase mb-2">Hvorfor det er vigtigt</p>
+                    <p id="modalImportance" class="text-sm text-slate-700">Indsigt her...</p>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 text-center">
+                <button onclick="closeModal()" class="text-slate-500 hover:text-slate-800 font-medium text-sm py-2 px-4 transition-colors">
+                    Luk vindue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialiser Lucide ikoner
+        lucide.createIcons();
+
+        const modalData = {
+            klik: {
+                title: 'Klik',
+                color: '#4285F4',
+                description: 'Antallet af gange brugere har klikket på dine annoncer i løbet af januar. Klik indikerer din annonces evne til at fange målgruppens opmærksomhed.',
+                importance: 'Høj klikrate betyder ofte, at dine annoncetekster og billeder er relevante for dem, der søger.'
+            },
+            konverteringer: {
+                title: 'Køb / Salg',
+                color: '#DB4437',
+                description: 'Det totale antal konverteringer (salg eller leads) genereret direkte fra dine kampagner. Her vises 50.000 konverteringer for perioden.',
+                importance: 'Dette er den vigtigste bundlinje-KPI, da den måler den faktiske værdi af din annoncering.'
+            },
+            pris_konv: {
+                title: 'Pris pr. Konv.',
+                color: '#F4B400',
+                description: 'Gennemsnitsprisen du har betalt for hver enkelt konvertering. Her ligger den på 40,97 kr.',
+                importance: 'Dette tal hjælper dig med at forstå rentabiliteten af dine annoncer i forhold til dine dækningsbidrag.'
+            },
+            pris: {
+                title: 'Total Pris',
+                color: '#0F9D58',
+                description: 'Den samlede investering i Google Ads for januar 2026. Her er forbrugt 11.300 kr.',
+                importance: 'Måler det faktiske forbrug mod dit budget for at sikre, at kampagnerne ikke overbruger.'
+            }
+        };
+
+        function openModal(type) {
+            const data = modalData[type];
+            const modal = document.getElementById('kpiModal');
+            const header = document.getElementById('modalHeader');
+            
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalDescription').innerText = data.description;
+            document.getElementById('modalImportance').innerText = data.importance;
+            header.style.backgroundColor = data.color;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Forhindre scroll
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('kpiModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Luk modal ved klik udenfor indholdet
+        window.onclick = function(event) {
+            const modal = document.getElementById('kpiModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
